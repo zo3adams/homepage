@@ -1457,6 +1457,16 @@ input, select, textarea {
 
 		}
 
+		@media screen and (min-width: 481px) and (max-width: 736px) {
+
+			#header nav ul li a {
+				min-width: 0;
+				padding: 0 0.5rem 0 0.6rem;
+				letter-spacing: 0.1rem;
+			}
+
+		}
+
 		@media screen and (max-width: 480px) {
 
 			#header {

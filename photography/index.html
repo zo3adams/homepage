@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photography | Zoe Adams</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: rgba(253, 142, 161, 0.12);
+}
+
+    :focus-visible { outline: 2px solid; outline-offset: 4px; }
+    button { font-family: inherit; }
+    #wrapper { justify-content: flex-start; padding-block: clamp(1.25rem, 2.5vw, 2.5rem); }
+    #header {
+      --stem: clamp(0.875rem, 1.5vw, 1.5rem);
+      width: min(100%, 38rem);
+      padding: 0;
+    }
+    #header > * { margin-top: var(--stem); }
+    #header > *::before { top: calc(-1px - var(--stem)); height: calc(1px + var(--stem)); }
+    #header .logo { width: 3.5rem; height: 3.5rem; line-height: 3.5rem; }
+    #header .logo .icon::before { font-size: 1.375rem; }
+    #header .content { width: 100%; }
+    #header .content .inner { padding: 1.125rem 0.5rem; }
+    h1 { margin-bottom: 0.375rem; text-indent: 0.5rem; }
+    .byline, #mix-controls:not([hidden]), #footer .links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.375rem 0.875rem;
+    }
+    #count:not(:empty)::before, #mix::before { content: "\00b7"; margin-right: 0.875rem; }
+    #mix { font-variant-numeric: tabular-nums; }
+    #shuffle {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      height: 2.25rem;
+      padding: 0 0.75rem;
+    }
+    #shuffle svg { fill: none; stroke: currentColor; stroke-width: 1.6; }
+    #header nav { width: min(100%, 25rem); }
+    #header nav ul { flex-direction: row; overflow: hidden; }
+    #header nav ul li { flex: 1; }
+    #header nav ul li a {
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      min-height: 44px;
+      padding: 0;
+      text-indent: 0.2rem;
+    }
+    #header nav a:focus-visible { outline-offset: -4px; }
+    #header nav ul li a[aria-current] {
+      background: light-dark(var(--cp-surface), var(--cp-text));
+      color: light-dark(var(--cp-text), var(--cp-surface));
+      font-weight: 600;
+    }
+
+    main {
+      --gap: clamp(0.75rem, 1.4vw, 1.5rem);
+      width: min(91vw, 1440px);
+      max-width: 100%;
+      margin-top: clamp(1.5rem, 2.5vw, 2.75rem);
+      text-align: center;
+    }
+    figure, dialog { font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; }
+    figure { min-width: 0; }
+    figure button {
+      display: block;
+      width: 100%;
+      height: auto;
+      padding: 0;
+      box-shadow: none;
+      border-radius: 0;
+      cursor: zoom-in;
+    }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 0.625rem; font-size: 0.9375rem; }
+    figcaption span, h2::before, #position {
+      font: 0.75rem Consolas, "Courier New", Courier, monospace;
+      letter-spacing: 0.08em;
+    }
+    figcaption span { margin-right: 0.75rem; opacity: 0.8; }
+    .editorial { counter-reset: chapter; }
+    .editorial h2 { max-width: 100%; margin-inline: auto; }
+    .editorial h2:not(:first-child) { margin-top: clamp(3.5rem, 7vw, 7rem); }
+    h2::before {
+      counter-increment: chapter;
+      content: counter(chapter, decimal-leading-zero);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .spread { display: flex; gap: var(--gap); }
+    .spread + .spread { margin-top: clamp(1.5rem, 2.75vw, 3rem); }
+    .spread figure { flex: var(--ratio); }
+    .spread figure:only-child { max-width: min(100%, calc(75vh * var(--ratio))); margin: auto; }
+    .masonry { --gap: clamp(4px, 0.55vw, 8px); }
+    .masonry .split, .masonry .stack { display: flex; min-width: 0; gap: var(--gap); }
+    .masonry .stack { flex-direction: column; }
+    .masonry img { aspect-ratio: var(--ratio); }
+    .masonry figcaption { display: none; }
+    .gallery figure:not(:last-child) { margin-bottom: clamp(4rem, 12vh, 9rem); }
+    .gallery button { width: min(100%, calc(68svh * var(--ratio))); margin: 0 auto; }
+    .gallery figcaption { margin-top: 1.25rem; }
+    #footer .links {
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+    }
+
+    body:has(dialog[open]) { overflow: hidden; }
+    dialog {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      padding: 0 2vw;
+      border: 0;
+      color: inherit;
+      background: inherit;
+    }
+    dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+    .bar { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; gap: 0.75rem; }
+    .bar button { min-width: 48px; min-height: 48px; padding: 0; box-shadow: none; font-size: 1.625rem; }
+    #position { padding-left: 1rem; }
+    #caption { text-align: center; }
+    #frame { display: flex; align-items: center; justify-content: center; }
+    #frame img { max-width: 100%; max-height: 100%; }
+    @media (max-width: 40rem) {
+      #mix-controls { flex-basis: 100%; }
+      #mix::before { display: none; }
+      #shuffle { min-height: 44px; }
+      .spread { flex-wrap: wrap; row-gap: 1.5rem; }
+      .spread:first-of-type figure, .spread figure:first-child:nth-last-child(3) { flex-basis: 100%; }
+      figcaption { font-size: 0.8125rem; }
+      figcaption span { margin-right: 0.5rem; }
+    }
+    @media (max-width: 480px) {
+      #header nav ul li:not(:first-child) { border-top: 0; border-left: 1px solid; }
+      #header nav ul li a { letter-spacing: 0.1rem; text-indent: 0.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="wrapper">
+    <header id="header">
+      <div class="logo" aria-hidden="true"><span class="icon fa-gem"></span></div>
+      <div class="content">
+        <div class="inner">
+          <h1>Photography</h1>
+          <p class="byline">
+            <a href="../"><span aria-hidden="true">&larr;</span> Zoe Adams</a>
+            <span id="count"></span>
+            <span id="mix-controls" hidden>
+              <span id="mix" aria-live="polite"></span>
+              <button type="button" id="shuffle">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20">
+                  <path d="M2 5h2c5 0 7 10 12 10h2m-3-3 3 3-3 3M2 15h2c2 0 3-1 4-3m4-4c1-2 2-3 4-3h2m-3-3 3 3-3 3"/>
+                </svg>
+                Shuffle
+              </button>
+            </span>
+          </p>
+        </div>
+      </div>
+      <nav aria-label="Photo layout">
+        <ul>
+          <li><a href="#masonry">Masonry</a></li>
+          <li><a href="#editorial">Editorial</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="collection">
+      <p role="status">Loading photographs&hellip;</p>
+      <noscript>Enable JavaScript to browse these photographs.</noscript>
+    </main>
+    <footer id="footer">
+      <div class="links">
+        <a href="../#contact">Contact</a>
+        <a href="#top" id="top-link">Back to top &uarr;</a>
+      </div>
+      <p class="copyright">&copy; Zoe Adams</p>
+    </footer>
+  </div>
+  <div id="bg" aria-hidden="true"></div>
+  <dialog aria-label="Photograph viewer">
+    <div class="bar">
+      <span id="position"></span>
+      <button type="button" id="close" aria-label="Close viewer">&times;</button>
+    </div>
+    <div id="frame"></div>
+    <div class="bar">
+      <button type="button" id="previous" aria-label="Previous photograph">&larr;</button>
+      <span id="caption" aria-live="polite"></span>
+      <button type="button" id="next" aria-label="Next photograph">&rarr;</button>
+    </div>
+  </dialog>
+  <script>
+    const collection = document.querySelector('#collection');
+    const layouts = [...document.querySelectorAll('nav a')];
+    const viewer = document.querySelector('dialog');
+    const frame = document.querySelector('#frame');
+    const full = new Image();
+    frame.append(full);
+    const number = n => String(n).padStart(2, '0');
+    const phone = matchMedia('(max-width: 48rem)');
+    const tablet = matchMedia('(max-width: 64rem)');
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+    const canShuffle = local || location.hostname === 'zoeadams.dev';
+    const productionMix = 1;
+    let photos, displayed, base, current;
+
+    function show(index) {
+      current = (index + displayed.length) % displayed.length;
+      const photo = displayed[current];
+      full.alt = photo.alt;
+      full.src = base + photo.id + '.webp';
+      document.querySelector('#position').textContent = `${number(current + 1)} / ${photos.length}`;
+      document.querySelector('#caption').textContent = photo.title || photo.alt;
+      if (!viewer.open) viewer.showModal();
+    }
+
+    document.querySelector('#close').onclick = () => viewer.close();
+    document.querySelector('#previous').onclick = () => show(current - 1);
+    document.querySelector('#next').onclick = () => show(current + 1);
+    viewer.onkeydown = event => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    };
+    let start;
+    frame.ontouchstart = event => { start = event.touches.length === 1 ? event.touches[0] : null; };
+    frame.ontouchend = event => {
+      if (!start) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(end.clientY - start.clientY)) {
+        show(current + (dx < 0 ? 1 : -1));
+      }
+      start = null;
+    };
+
+    function makeFigure(photo, index, layout, wide = false) {
+      const figure = document.createElement('figure');
+      figure.style.setProperty('--ratio', photo.width / photo.height);
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.setAttribute('aria-haspopup', 'dialog');
+      open.onclick = () => show(index);
+      const img = new Image(photo.width, photo.height);
+      img.alt = photo.alt || `Photograph ${index + 1}`;
+      img.loading = index === 0 ? 'eager' : 'lazy';
+      const url = base + photo.id;
+      if ((layout !== 'masonry' || wide) && photo.smallWidth < photo.width) {
+        const size = layout === 'gallery' ? '90vw' : '(max-width: 640px) 92vw, 60vw';
+        img.sizes = index === 0 ? size : `auto, ${size}`;
+        img.srcset = `${url}-small.webp ${photo.smallWidth}w, ${url}.webp ${photo.width}w`;
+      }
+      img.src = url + '-small.webp';
+      open.append(img);
+      const caption = document.createElement('figcaption');
+      const label = document.createElement('span');
+      label.textContent = number(index + 1);
+      caption.append(label, photo.title);
+      figure.append(open, caption);
+      return figure;
+    }
+
+    // Height = width / ratio + gaps * var(--gap). Include the inner gutters
+    // when matching the heights of adjacent stacks so no photo needs cropping.
+    function group(direction, children) {
+      if (children.length === 1) return children[0];
+      const element = document.createElement('div');
+      element.className = direction;
+      element.append(...children.map(child => child.element));
+      const gutters = children.length - 1;
+      if (direction === 'stack') {
+        const ratio = 1 / children.reduce((sum, child) => sum + 1 / child.ratio, 0);
+        const gaps = children.reduce((sum, child) => sum + child.gaps, gutters);
+        return { element, ratio, gaps };
+      }
+      const ratio = children.reduce((sum, child) => sum + child.ratio, 0);
+      const gaps = children.reduce((sum, child) => sum + child.ratio * child.gaps, -gutters) / ratio;
+      for (const child of children) {
+        const width = 100 * child.ratio / ratio;
+        const adjustment = child.ratio * (gaps - child.gaps);
+        child.element.style.width = `calc(${width}% + ${adjustment} * var(--gap))`;
+      }
+      return { element, ratio, gaps };
+    }
+
+    function masonry(mix) {
+      displayed = [];
+      let lead = photos.find(photo => photo.masonryLead);
+      const pool = photos.filter(photo => photo !== lead);
+      // A numbered mix is repeatable, including when following a shared link.
+      let seed = mix;
+      for (let i = pool.length - 1; i > 0; i--) {
+        seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+        const j = Math.floor(seed / 2 ** 32 * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      function pick(neighbors, wide = false) {
+        if (lead) {
+          const first = lead;
+          lead = null;
+          return first;
+        }
+        const colors = neighbors.filter(photo => photo?.rgb).map(photo => photo.rgb);
+        let best = 0, score = -1, candidates = 0;
+        // Compare a few shuffled candidates, leaving some strong contrasts for later.
+        for (let i = 0; i < pool.length && candidates < 4; i++) {
+          const photo = pool[i];
+          if (wide && photo.width < photo.height) continue;
+          candidates++;
+          const distances = photo.rgb ? colors.map(rgb =>
+            Math.hypot(...rgb.map((value, channel) => value - photo.rgb[channel]))
+          ) : [];
+          // The photo directly above shares a full edge, even in staggered columns.
+          const contrast = distances.length ? distances[0] + Math.min(...distances) : 0;
+          if (contrast > score) {
+            score = contrast;
+            best = i;
+          }
+        }
+        return pool.splice(best, 1)[0];
+      }
+
+      function tile(photo, wide = false) {
+        const index = displayed.push(photo) - 1;
+        const element = makeFigure(photo, index, 'masonry', wide);
+        return { element, ratio: photo.width / photo.height, gaps: 0 };
+      }
+
+      function pillar(count, tracks, wideFirst) {
+        const parts = [];
+        let above = [];
+        function feature() {
+          const photo = pick(above, true);
+          parts.push(tile(photo, true));
+          above = [photo, photo];
+        }
+        // Break the two-column run with a landscape about every eight photos.
+        const runs = tracks === 2 ? Math.max(1, Math.round(count / 8)) : 1;
+        for (let run = 0; run < runs; run++) {
+          const size = Math.ceil(count / (runs - run));
+          count -= size;
+          const span = tracks === 2 && size >= 5;
+          if (span && wideFirst) feature();
+          const stacks = Array.from({ length: Math.min(size, tracks) }, () => []);
+          const heights = stacks.map(() => 0);
+          for (let i = 0; i < size - Number(span); i++) {
+            const side = heights.indexOf(Math.min(...heights));
+            const photo = pick([stacks[side].at(-1) || above[side], stacks[1 - side]?.at(-1)]);
+            stacks[side].push(photo);
+            heights[side] += photo.height / photo.width;
+          }
+          parts.push(group('split', stacks.map(stack => group('stack', stack.map(p => tile(p))))));
+          above = stacks.map(stack => stack.at(-1));
+          if (span && !wideFirst) feature();
+        }
+        return group('stack', parts);
+      }
+
+      const count = photos.length;
+      const wideFirst = mix % 3 === 2;
+      if (phone.matches || count < 10) return pillar(count, 2, wideFirst).element;
+      const left = Math.round(count * (tablet.matches ? 0.6 : 0.5));
+      return group('split', [
+        pillar(left, 2, wideFirst),
+        pillar(count - left, tablet.matches ? 1 : 2, mix % 3 === 1)
+      ]).element;
+    }
+
+    function render() {
+      const active = layouts.find(link => link.hash === location.hash) || layouts[0];
+      layouts.forEach(link => link.removeAttribute('aria-current'));
+      active.setAttribute('aria-current', 'true');
+      const layout = active === layouts[0] ? 'masonry' : active.hash.slice(1);
+      collection.className = layout;
+      collection.replaceChildren();
+      document.querySelector('#mix-controls').hidden = !canShuffle || layout !== 'masonry';
+      if (layout === 'masonry') {
+        let mix = productionMix;
+        if (canShuffle) {
+          mix = Number(location.hash.match(/^#masonry-(\d+)$/)?.[1]) || productionMix;
+          active.hash = mix === productionMix ? 'masonry' : `masonry-${mix}`;
+          document.querySelector('#mix').textContent = `Mix ${number(mix)}`;
+          document.querySelector('#shuffle').onclick = () => { location.hash = `masonry-${mix + 1}`; };
+        }
+        collection.append(masonry(mix));
+        return;
+      }
+      displayed = photos;
+      let row, rowSize;
+      photos.forEach((photo, index) => {
+        if (layout === 'editorial') {
+          if (photo.chapter) {
+            const heading = document.createElement('h2');
+            heading.className = 'major';
+            heading.textContent = photo.chapter;
+            collection.append(heading);
+            row = null;
+          }
+          if (!row || row.childElementCount === rowSize || photo.pair) {
+            row = document.createElement('div');
+            row.className = 'spread';
+            rowSize = photo.pair ? 2 : 3;
+            collection.append(row);
+          }
+        }
+        (row || collection).append(makeFigure(photo, index, layout));
+      });
+    }
+
+    function rearrange() {
+      const selected = viewer.open && displayed[current];
+      render();
+      if (selected) show(displayed.indexOf(selected));
+    }
+
+    async function readJSON(url) {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Could not load ${url}: ${response.status}`);
+      return response.json();
+    }
+
+    async function load() {
+      const previewAzure = local && new URLSearchParams(location.search).get('source') === 'azure';
+      base = local && !previewAzure ? 'gallery/' : (await readJSON('source.json')).base;
+      if (previewAzure && base === 'gallery/') {
+        collection.textContent = 'Publish the gallery to Azure before previewing the hosted photos.';
+        return;
+      }
+      photos = await readJSON(base + 'gallery.json');
+      if (!photos.length) throw new Error('Empty gallery');
+      document.querySelector('#count').textContent = `${photos.length} photographs`;
+      render();
+      window.addEventListener('hashchange', rearrange);
+      for (const breakpoint of [phone, tablet]) {
+        breakpoint.addEventListener('change', () => {
+          if (collection.classList.contains('masonry')) rearrange();
+        });
+      }
+    }
+
+    document.querySelector('#top-link').onclick = event => {
+      event.preventDefault();
+      document.querySelector('.byline a').focus();
+      window.scrollTo(0, 0);
+    };
+    load().catch(error => {
+      console.error(error);
+      collection.textContent = location.protocol === 'file:'
+        ? 'Open this gallery through a web server rather than a local file.'
+        : 'The photographs are unavailable right now. Please try again later.';
+    });
+  </script>
+</body>
+</html>
