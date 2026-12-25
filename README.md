@@ -7,6 +7,9 @@ The contact form uses [FormSubmit](https://formsubmit.co/) to email
 `zoe.adams+from-website@gmail.com`. No Gmail password, API key, or backend is needed.
 The visitor's email becomes the Reply-To address. CAPTCHA is enabled by default,
 and a hidden honeypot field provides additional spam filtering.
+The hidden `_url` field identifies the production contact page because Azure's
+`Referrer-Policy: same-origin` header suppresses the referrer on cross-origin
+submissions. Keep this URL current if the site's domain changes.
 
 After deploying, submit a test message from the site's Contact section and click
 the activation link FormSubmit sends to that inbox (check spam if necessary).
