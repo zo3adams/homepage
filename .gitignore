@@ -130,6 +130,11 @@ ENV/
 env.bak/
 venv.bak/
 
+# Private Google Photos links and local Azure upload files
+/photos.txt
+/.photos.txt.un~
+/photography/gallery/
+
 # Spyder project settings
 .spyderproject
 .spyproject
